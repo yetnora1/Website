@@ -1,0 +1,30 @@
+/* ================================================================
+   it.css — IT Solutions Department Page, Theme-Aware
+   ================================================================ */
+
+#it-canvas {
+    position: fixed; inset: 0;
+    width: 100vw; height: 100vh;
+    z-index: 1;
+    background: transparent;
+}
+
+.slideshow { z-index: 5; }
+.main-nav  { z-index: 1000; }
+
+/* IT Solutions accent — bright green */
+:root {
+    --accent-blue: #00cc66;
+    --accent-blue-light: rgba(0, 204, 102, 0.12);
+    --accent-glow: rgba(0, 204, 102, 0.35);
+    --border-accent: rgba(0, 204, 102, 0.22);
+    --cta-color: #00cc66;
+}
+
+html.dark {
+    --accent-blue: #00ff88;
+    --accent-blue-light: rgba(0, 255, 136, 0.12);
+    --accent-glow: rgba(0, 255, 136, 0.40);
+    --border-accent: rgba(0, 255, 136, 0.22);
+    --cta-color: #00ff88;
+}

@@ -1,0 +1,181 @@
+/* ================================================================
+   about.css — BSD Design & Management — High-End Corporate Storytelling
+   ================================================================ */
+
+.about-page {
+    padding-top: 140px;
+    background: var(--bg-body);
+}
+
+.about-hero {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+}
+
+.about-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 20px;
+    background: linear-gradient(to bottom, var(--text-primary) 30%, var(--accent-blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    letter-spacing: -0.03em;
+}
+
+.about-intro-text {
+    max-width: 800px;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* ── Company Overview Grid ───────────────────────────────────── */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1400px;
+    margin: 80px auto;
+    padding: 0 40px;
+}
+
+.about-card {
+    background: var(--bg-surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-soft);
+    padding: 40px;
+    border-radius: 24px;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-blue);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.about-card h3 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 20px;
+}
+
+.about-card p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* ── Sample Works Section ────────────────────────────────────── */
+.sample-works {
+    padding: 100px 0;
+}
+
+.section-label {
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent-blue);
+    display: block;
+    margin-bottom: 60px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+}
+
+.work-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 15vh;
+}
+
+.work-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 80px;
+}
+
+.work-item:nth-child(even) {
+    grid-template-columns: 1fr 1fr;
+    direction: rtl;
+}
+
+.work-item:nth-child(even) .work-info {
+    direction: ltr;
+}
+
+.work-img-wrap {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+}
+
+.work-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-item:hover .work-img {
+    transform: scale(1.08);
+}
+
+.work-info h3 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.work-info p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .work-item { grid-template-columns: 1fr; gap: 40px; }
+    .work-item:nth-child(even) { grid-template-columns: 1fr; direction: ltr; }
+}
+
+/* ── Homepage Inline Overrides ────────────────────────────────── */
+.about-section-inline {
+    padding: 100px 0;
+    min-height: auto;
+}
+
+.about-section-inline .about-hero {
+    min-height: auto;
+    padding: 20px 5%;
+}
+
+.about-section-inline .about-grid {
+    margin: 40px auto;
+    gap: 30px;
+}
+
+.about-section-inline .sample-works {
+    padding: 60px 0;
+}
+
+/* Response Tightening */
+@media (max-width: 768px) {
+    .about-section-inline { padding: 40px 0; }
+    .about-section-inline .about-grid { margin: 30px auto; gap: 20px; }
+    .about-section-inline .sample-works { padding: 30px 0; }
+}

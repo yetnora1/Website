@@ -1,0 +1,17 @@
+/* ================================================================
+   arch.css — Architecture Department Page, Theme-Aware
+   ================================================================ */
+
+/* Blueprint canvas behind slides */
+#blueprint-canvas {
+    position: fixed; inset: 0;
+    width: 100vw; height: 100vh;
+    z-index: 1;
+    background: transparent;
+}
+
+.slideshow { z-index: 5; }
+.main-nav  { z-index: 1000; }
+
+/* Architecture accent: blueprint cyan — same as global accent */
+/* Overrides handled by global :root/html.dark vars */

@@ -1,0 +1,474 @@
+/* ================================================================
+   DEEP GALLERY — Cinematic Detail Viewer, Full Theme-Aware v2.0
+   ================================================================ */
+
+/* ── Overlay Container ─────────────────────────────────────────── */
+.deep-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    visibility: hidden;
+    backdrop-filter: blur(0px);
+    transition: background 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                backdrop-filter 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s 0.6s;
+    overflow: hidden;
+}
+
+.deep-gallery.active {
+    background: var(--bg-surface-alt);
+    backdrop-filter: blur(30px);
+    pointer-events: auto;
+    visibility: visible;
+    transition: background 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                backdrop-filter 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s 0s;
+}
+
+/* ── Close Button ──────────────────────────────────────────────── */
+.dg-close {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 2200;
+    width: 52px;
+    height: 52px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 50%;
+    color: var(--text-primary);
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    transform: scale(0.7) rotate(-90deg);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.3s;
+}
+
+.deep-gallery.active .dg-close {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+.dg-close:hover {
+    background: var(--accent-blue-light);
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 25px var(--accent-glow);
+    transform: scale(1.1) rotate(90deg);
+}
+
+/* ── Slides Container ──────────────────────────────────────────── */
+.dg-slides-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    perspective: 1200px;
+}
+
+/* ── Individual Gallery Slide ──────────────────────────────────── */
+.dg-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity, transform, filter;
+    transform: scale(0.95);
+    filter: blur(8px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dg-slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+    transform: scale(1);
+    filter: blur(0);
+}
+
+/* Entrance animations */
+.dg-slide.dg-intro { animation: dgIntro 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes dgIntro {
+    0%   { opacity: 0; transform: scale(1.15); filter: blur(20px) brightness(0.3); }
+    50%  { opacity: 0.8; filter: blur(3px) brightness(0.9); }
+    100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+}
+
+.dg-slide.dg-enter-fwd { animation: dgEnterFwd 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.dg-slide.dg-leave-fwd { animation: dgLeaveFwd 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; z-index: 3; }
+
+@keyframes dgEnterFwd {
+    0%   { opacity: 0; transform: scale(1.3) translateZ(-300px) rotateX(12deg); filter: blur(18px); }
+    100% { opacity: 1; transform: scale(1)   translateZ(0)      rotateX(0);     filter: blur(0); }
+}
+@keyframes dgLeaveFwd {
+    0%   { opacity: 1; transform: scale(1)    translateZ(0)      rotateX(0);     filter: blur(0); }
+    100% { opacity: 0; transform: scale(0.85) translateZ(-500px) rotateX(-12deg); filter: blur(8px); }
+}
+
+.dg-slide.dg-enter-bwd { animation: dgEnterBwd 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.dg-slide.dg-leave-bwd { animation: dgLeaveBwd 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; z-index: 3; }
+
+@keyframes dgEnterBwd {
+    0%   { opacity: 0; transform: scale(1.3) translateZ(-300px) rotateX(-12deg); filter: blur(18px); }
+    100% { opacity: 1; transform: scale(1)   translateZ(0)      rotateX(0);      filter: blur(0); }
+}
+@keyframes dgLeaveBwd {
+    0%   { opacity: 1; transform: scale(1)    translateZ(0)      rotateX(0);     filter: blur(0); }
+    100% { opacity: 0; transform: scale(0.85) translateZ(-500px) rotateX(12deg); filter: blur(8px); }
+}
+
+/* ── Slide Background Image ────────────────────────────────────── */
+.dg-slide-bg {
+    position: absolute;
+    inset: -3%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    will-change: transform;
+    filter: var(--filter-bg-images);
+}
+
+.dg-slide.active .dg-slide-bg {
+    animation: dgKenBurns 14s ease-in-out infinite alternate;
+}
+
+@keyframes dgKenBurns {
+    from { transform: scale(1.00) translate(0, 0); }
+    to   { transform: scale(1.05) translate(-1.2%, -0.6%); }
+}
+
+/* ── Overlay Gradient ──────────────────────────────────────────── */
+.dg-slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-overlay);
+}
+
+/* ── Info Panel ────────────────────────────────────────────────── */
+.dg-slide-info {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 0 8vh 8%;
+    opacity: 0;
+    transform: translateY(30px);
+    will-change: opacity, transform;
+}
+
+.dg-slide.active .dg-slide-info { animation: dgInfoReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards; }
+.dg-slide.dg-leave-fwd .dg-slide-info, .dg-slide.dg-leave-bwd .dg-slide-info { animation: dgInfoExit 0.3s ease forwards; }
+
+@keyframes dgInfoReveal {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dgInfoExit {
+    to { opacity: 0; transform: translateY(-18px); }
+}
+
+/* ── Typography ────────────────────────────────────────────────── */
+.dg-counter {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 10px;
+    opacity: 0.8;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dg-counter::before {
+    content: '';
+    display: inline-block;
+    width: 35px;
+    height: 1px;
+    background: var(--accent-blue);
+    opacity: 0.7;
+}
+
+.dg-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    border: 1px solid var(--accent-blue);
+    color: var(--accent-blue);
+    background: var(--bg-accent-soft);
+}
+
+.dg-slide-info h2 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+}
+
+html:not(.dark) .dg-slide-info h2 { color: #ffffff; }
+
+.dg-slide-info p {
+    font-size: clamp(0.85rem, 1.3vw, 1.02rem);
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 1000px;
+    line-height: 1.5;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.45);
+}
+
+/* ── Technical Specs Grid ──────────────────────────────────────── */
+.dg-specs {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent-blue);
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 7px 18px;
+    opacity: 0.85;
+    max-width: 400px;
+    background: rgba(0,0,0,0.25);
+    padding: 12px 18px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.dg-spec-label {
+    color: rgba(255, 255, 255, 0.65);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.dg-spec-val {
+    color: #fff;
+    letter-spacing: 0.05em;
+}
+
+/* ── Gallery Navigation Arrows ─────────────────────────────────── */
+.dg-nav {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    z-index: 2150;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+}
+
+.deep-gallery.active .dg-nav { opacity: 1; transform: translateX(0); }
+
+.dg-arrow {
+    width: 46px; height: 46px;
+    background: rgba(0,0,0,0.30);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.80);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(12px);
+    user-select: none;
+}
+
+.dg-arrow:hover {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: var(--accent-blue);
+    color: #fff;
+    box-shadow: 0 0 20px var(--accent-glow);
+    transform: scale(1.1);
+}
+
+/* ── Gallery Dots ──────────────────────────────────────────────── */
+.dg-dots {
+    position: fixed;
+    right: 52px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2150;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s ease 0.5s;
+}
+
+.deep-gallery.active .dg-dots { opacity: 1; }
+
+.dg-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.dg-dot::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    transition: border-color 0.4s ease;
+}
+
+.dg-dot.active {
+    background: var(--accent-blue);
+    box-shadow: 0 0 10px var(--accent-glow);
+    transform: scale(1.6);
+}
+
+.dg-dot.active::after { border-color: var(--accent-glow); }
+
+/* ── Progress Bar ──────────────────────────────────────────────── */
+.dg-progress {
+    position: fixed;
+    bottom: 0; left: 0;
+    height: 2px;
+    background: var(--accent-blue);
+    box-shadow: 0 0 8px var(--accent-glow);
+    z-index: 2150;
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+}
+
+.deep-gallery.active .dg-progress { opacity: 1; }
+
+/* ── Thumbnail Strip ───────────────────────────────────────────── */
+.dg-thumbs {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2150;
+    display: flex;
+    gap: 10px;
+    padding: 8px 16px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(15px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.deep-gallery.active .dg-thumbs {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dg-thumb {
+    width: 56px; height: 38px;
+    border-radius: 6px;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    opacity: 0.5;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
+}
+
+.dg-thumb:hover { opacity: 0.85; transform: scale(1.08); }
+.dg-thumb.active {
+    opacity: 1;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 12px var(--accent-glow);
+    transform: scale(1.05);
+}
+
+/* ── "Back to Slides" hint ─────────────────────────────────────── */
+.dg-back-hint {
+    position: fixed;
+    top: 38px; left: 38px;
+    z-index: 2200;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transform: translateX(-15px);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    backdrop-filter: blur(10px);
+}
+
+.deep-gallery.active .dg-back-hint { opacity: 1; transform: translateX(0); }
+.dg-back-hint:hover {
+    color: var(--text-primary);
+    background: var(--accent-blue-light);
+    border-color: var(--accent-blue);
+}
+.dg-back-hint svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .dg-slide-info { max-width: 600px; padding: 0 0 10vh 6%; }
+}
+@media (max-width: 768px) {
+    .dg-slide-info { padding: 0 5% 14vh 5%; max-width: 100%; }
+    .dg-slide-info h2 { font-size: 1.5rem; }
+    .dg-slide-info p { font-size: 0.88rem; max-width: 95%; }
+    .dg-close { top: 20px; right: 20px; width: 44px; height: 44px; font-size: 1.3rem; }
+    .dg-back-hint { top: 22px; left: 20px; font-size: 0.6rem; }
+    .dg-nav { bottom: 80px; right: 20px; }
+    .dg-arrow { width: 40px; height: 40px; font-size: 0.9rem; }
+    .dg-dots { right: 14px; }
+    .dg-thumbs { bottom: 22px; gap: 6px; padding: 6px 10px; }
+    .dg-thumb { width: 44px; height: 30px; }
+    .dg-specs { font-size: 0.65rem; gap: 5px 12px; }
+}
+@media (max-width: 480px) {
+    .dg-slide-info { padding: 0 4% 16vh 4%; }
+    .dg-slide-info h2 { font-size: 1.25rem; }
+    .dg-nav { display: none; }
+    .dg-dots { right: 10px; gap: 10px; }
+    .dg-thumbs { bottom: 16px; gap: 4px; padding: 4px 8px; max-width: 90vw; overflow-x: auto; }
+    .dg-thumb { width: 36px; height: 26px; border-radius: 4px; }
+    .dg-back-hint { display: none; }
+}

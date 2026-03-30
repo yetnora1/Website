@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSD Design &amp; Management — Integrated Engineering &amp; Technology</title>
+    <link rel="icon" href="noback2.png" type="image/png">
+    <link rel="shortcut icon" href="noback2.png" type="image/png">
+    <meta name="description" content="BSD Design &amp; Management pioneers integrated architecture, civil engineering, IT solutions, and sanitary engineering for the cities of tomorrow.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20260328b">
+    <link rel="stylesheet" href="nav.css?v=20260327c">
+    <link rel="stylesheet" href="home.css?v=20260330e">
+    <link rel="stylesheet" href="about.css?v=20260327c">
+    <link rel="stylesheet" href="deep-gallery.css?v=20260327c">
+    <link rel="stylesheet" href="portfolio.css?v=20260328d">
+    <link rel="stylesheet" href="dept-transitions.css?v=20260327c">
+    <link rel="stylesheet" href="ai-system.css?v=20260327c">
+    <script>
+        (function () {
+            let saved = null;
+            try { saved = localStorage.getItem('bsd-theme'); } catch (_) {}
+            const isDark = saved === 'dark';
+            document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            document.documentElement.classList.toggle('dark', isDark);
+            document.documentElement.classList.toggle('light', !isDark);
+        })();
+    </script>
+</head>
+<body class="homepage-static">
+    <!-- Realistic Engineering 3D World -->
+    <div id="home-bg-world" class="perspective-container"></div>
+
+    <!-- ═══════════════════════════════════════════
+         STICKY NAVIGATION
+    ═══════════════════════════════════════════ -->
+    <nav class="main-nav" id="main-nav">
+        <div class="nav-logo">
+            <a href="#top-hero"><img src="noback2.png" alt="BSD Design Logo"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#top-hero" class="nav-anchor active" data-section="top-hero">Home</a></li>
+            <li><a href="#departments" class="nav-anchor" data-section="departments">Departments</a></li>
+            <li><a href="#about" class="nav-anchor" data-section="about">About</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="#contact" class="nav-anchor" data-section="contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Night Mode">🌙</button>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+    <!-- ═══════════════════════════════════════════
+         NEW TOP HERO SECTION
+    ═══════════════════════════════════════════ -->
+    <section class="home-section top-hero-section" id="top-hero">
+        <div class="th-bg">
+            <div class="th-glow th-g1"></div>
+            <div class="th-glow th-g2"></div>
+            <div class="th-grid-overlay"></div>
+        </div>
+        <div class="th-content reveal-block in-view">
+            <span class="th-tag">/ Welcome to the future</span>
+            <h1 class="th-title">BSD Design & Management</h1>
+            <p class="th-desc">Pioneering integrated architecture, civil engineering, IT solutions, and sanitary engineering. We combine structural mastery with digital intelligence to deliver landmarks that inspire generations.</p>
+            <div class="th-actions">
+                <a href="#departments" class="th-btn primary">Explore Our Services</a>
+                <a href="#featured-portfolio" class="th-btn secondary">View Portfolio</a>
+            </div>
+        </div>
+        <div class="th-scroll-cue">
+            <div class="th-mouse"></div>
+            <span>Discover More</span>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         DEPARTMENT PORTAL: FLOATING 3D CARDS
+    ══════════════════════════════════════════════════════════ -->
+    <section class="home-section portal-section" id="departments">
+        
+        <!-- Fullscreen Unified Background (Controlled by Card Hover) -->
+        <div class="portal-bg-layer">
+            <div class="portal-bg-item bg-arch" data-dept="arch">
+                <video src="media/optimized/arch-hero.mp4" autoplay muted loop playsinline></video>
+                <div class="portal-bg-overlay"></div>
+            </div>
+            <div class="portal-bg-item bg-civil" data-dept="civil">
+                <video src="media/optimized/civil-hero.mp4" autoplay muted loop playsinline></video>
+                <div class="portal-bg-overlay"></div>
+            </div>
+            <div class="portal-bg-item bg-it" data-dept="it">
+                <video src="media/optimized/it-hero.mp4" autoplay muted loop playsinline></video>
+                <div class="portal-bg-overlay"></div>
+            </div>
+            <div class="portal-bg-item bg-sanitary" data-dept="sanitary">
+                <video src="media/optimized/sanitary-hero.mp4" autoplay muted loop playsinline></video>
+                <div class="portal-bg-overlay"></div>
+            </div>
+        </div>
+
+        <div class="portal-content-wrapper">
+            
+            <header class="portal-header-info">
+                <!-- Header text removed per user request -->
+            </header>
+
+            <div class="floating-cards-container">
+                
+                <!-- 1. Architecture Card -->
+             <div class="department-card" data-dept="arch">
+                    <a href="arch.html" class="card-link">
+                        <div class="card-inner">
+                            <div class="card-image-wrapper">
+                                <img src="arch_d2.png" alt="Architecture" class="card-thumb">
+                            </div>
+                            <div class="card-fx fx-blueprint"></div>
+                            <div class="card-glow"></div>
+                            <div class="card-content">
+                                <span class="card-index">01</span>
+                                <h3 class="card-name">Architecture</h3>
+                                <p class="card-tagline">Parametric Design</p>
+                                <p class="card-desc">Redefining skylines through advanced parametric building modeling.</p>
+                                <div class="card-footer">
+                                    <span class="card-btn">Explore →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 2. Civil Card -->
+                <div class="department-card" data-dept="civil">
+                    <a href="civil.html" class="card-link">
+                        <div class="card-inner">
+                            <div class="card-image-wrapper">
+                                <img src="civil_1.png" alt="Civil Engineering" class="card-thumb">
+                            </div>
+                            <div class="card-fx fx-beam"></div>
+                            <div class="card-glow"></div>
+                            <div class="card-content">
+                                <span class="card-index">02</span>
+                                <h3 class="card-name">Civil Engineering</h3>
+                                <p class="card-tagline">Structural Resilience</p>
+                                <p class="card-desc">Building resilient infrastructure, highways, and foundations.</p>
+                                <div class="card-footer">
+                                    <span class="card-btn">Explore →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 3. IT Solutions Card -->
+                <div class="department-card" data-dept="it">
+                    <a href="it.html" class="card-link">
+                        <div class="card-inner">
+                            <div class="card-image-wrapper">
+                                <img src="it_hub.png" alt="IT Solutions" class="card-thumb">
+                            </div>
+                            <div class="card-fx fx-stream"></div>
+                            <div class="card-glow"></div>
+                            <div class="card-content">
+                                <span class="card-index">03</span>
+                                <h3 class="card-name">IT Solutions</h3>
+                                <p class="card-tagline">Digital Infrastructure</p>
+                                <p class="card-desc">Deploying robust server grids and intelligent cloud networks.</p>
+                                <div class="card-footer">
+                                    <span class="card-btn">Explore →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 4. Sanitary Card -->
+                <div class="department-card" data-dept="sanitary">
+                    <a href="sanitary.html" class="card-link">
+                        <div class="card-inner">
+                            <div class="card-image-wrapper">
+                                <img src="sanitary.png" alt="Sanitary Engineering" class="card-thumb">
+                            </div>
+                            <div class="card-fx fx-fluid"></div>
+                            <div class="card-glow"></div>
+                            <div class="card-content">
+                                <span class="card-index">04</span>
+                                <h3 class="card-name">Sanitary</h3>
+                                <p class="card-tagline">Fluid Dynamics & Flow</p>
+                                <p class="card-desc">Mastering water systems and sanitation infrastructure.</p>
+                                <div class="card-footer">
+                                    <span class="card-btn">Explore →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="portal-footer-cue">
+                <div class="indicator-scroll">
+                    <div class="indicator-dot"></div>
+                    <span>Discover philosophy</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 1 — FEATURED PORTFOLIO
+    ═══════════════════════════════════════════ -->
+    <section id="featured-portfolio" class="home-section reveal-panel" style="padding: 120px 0; border-top: 1px solid rgba(255,255,255,0.05); z-index: 20; position:relative;">
+        <div style="max-width: 1600px; margin: 0 auto; padding: 0 4vw;">
+            
+            <div style="text-align: center; margin-bottom: 70px;" class="reveal-block">
+                <div class="section-tag">/ 01 — Featured Works</div>
+                <h2 class="section-heading" style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800;">Engineering the Possible</h2>
+                <p class="section-sub" style="margin: 20px auto 0; max-width: 600px; line-height: 1.6; color: rgba(255,255,255,0.6);">A curated preview of our most ambitious infrastructure and digital transformation projects.</p>
+            </div>
+
+            <!-- CSS Grid directly overriding portfolio.css for responsive simple layout -->
+            <div class="port-grid reveal-3d" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); grid-auto-rows: 450px; gap: 30px;">
+                
+                <!-- Architecture -->
+                <article class="pg-item in-view" style="opacity: 1; transform: none; display: block; grid-column: span 1; grid-row: span 1;">
+                    <div class="pg-card" onclick="window.location.href='portfolio.html'">
+                        <div class="pg-media"><img src="arch_zenith.png" alt="The Zenith Spire" loading="lazy"></div>
+                        <div class="pg-fx pg-fx-arch"></div>
+                        <div class="pg-overlay"></div>
+                        <div class="pg-hud"><span>SYS OK</span><span>DUBAI·UAE</span></div>
+                        <div class="pg-info">
+                            <span class="pg-dept-tag arch">Architecture</span>
+                            <h2 class="pg-title">The Zenith Spire</h2>
+                            <p class="pg-short" style="max-height: 90px; opacity: 1; margin-bottom: 16px;">Hyper-modern residential monolith featuring vertical sky gardens.</p>
+                            <span class="pg-btn" style="opacity: 1; transform: none;">View Portfolio ↗</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Civil -->
+                <article class="pg-item in-view" style="opacity: 1; transform: none; display: block; grid-column: span 1; grid-row: span 1;">
+                    <div class="pg-card" onclick="window.location.href='portfolio.html'">
+                        <div class="pg-media"><img src="civil_bridge_aurora.png" alt="Aurora Overpass" loading="lazy"></div>
+                        <div class="pg-fx pg-fx-civil"></div>
+                        <div class="pg-overlay"></div>
+                        <div class="pg-hud"><span>SYS OK</span><span>REYKJAVIK·IS</span></div>
+                        <div class="pg-info">
+                            <span class="pg-dept-tag civil">Civil Engineering</span>
+                            <h2 class="pg-title">Aurora Overpass</h2>
+                            <p class="pg-short" style="max-height: 90px; opacity: 1; margin-bottom: 16px;">Cable-stay bridge with chromatic luminescent stay cables.</p>
+                            <span class="pg-btn" style="opacity: 1; transform: none;">View Portfolio ↗</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- IT -->
+                <article class="pg-item in-view" style="opacity: 1; transform: none; display: block; grid-column: span 1; grid-row: span 1;">
+                    <div class="pg-card" onclick="window.location.href='portfolio.html'">
+                        <div class="pg-media"><img src="cyber-security-monitoring-room-with-high-tech-equipment_482257-121606.jpg" alt="Quantum Datacenter" loading="lazy"></div>
+                        <div class="pg-fx pg-fx-it"></div>
+                        <div class="pg-overlay"></div>
+                        <div class="pg-hud"><span>SYS OK</span><span>LULEA·SE</span></div>
+                        <div class="pg-info">
+                            <span class="pg-dept-tag it">IT Solutions</span>
+                            <h2 class="pg-title">Quantum Datacenter</h2>
+                            <p class="pg-short" style="max-height: 90px; opacity: 1; margin-bottom: 16px;">Liquid-cooled hyperscale infrastructure with AI load management.</p>
+                            <span class="pg-btn" style="opacity: 1; transform: none;">View Portfolio ↗</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <div style="text-align: center; margin-top: 70px;" class="reveal-block">
+                <a href="portfolio.html" class="form-submit-btn" style="display:inline-block; text-decoration:none; padding: 18px 48px; border-radius: 100px;">See Full Portfolio →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 2 — ABOUT (EMBEDDED)
+    ═══════════════════════════════════════════ -->
+    <section id="about" class="home-section about-section-inline reveal-panel">
+        <div style="text-align: center; margin-bottom: 60px;" class="reveal-block">
+            <div class="section-tag">/ 02 — Our Philosophy</div>
+        </div>
+        <div class="about-hero reveal-3d">
+            <h1 class="about-title">Pioneering Integrated<br>Excellence</h1>
+            <p class="about-intro-text">BSD Design & Management bridges the gap between creative architecture, structural resilience, and digital intelligence. Our multidisciplinary approach ensures every project is more than just a building—it's a high-performance ecosystem.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-card reveal-card">
+                <h3>Our Mission</h3>
+                <p>To redefine urban landscapes through seamless integration of architecture, civil engineering, and intelligent technological solutions, creating spaces that inspire and endure.</p>
+            </div>
+            <div class="about-card reveal-card">
+                <h3>Our Vision</h3>
+                <p>To be the global benchmark for multidisciplinary design hubs—where the physical and digital worlds coexist in perfect structural and aesthetic harmony.</p>
+            </div>
+            <div class="about-card reveal-card">
+                <h3>Our Values</h3>
+                <p>Innovation at the core, sustainability in every beam, and absolute precision in digital delivery. We believe in building for the next century, not just the next decade.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 3 — CONSTRUCTION ANIMATION SHOWCASE
+    ═══════════════════════════════════════════ -->
+    <section id="house-showcase" class="home-section reveal-panel" style="position: relative; width: 100%; height: 80vh; min-height: 600px; background: var(--panel-bg); border-top: 1px solid rgba(128,128,128,0.1); border-bottom: 1px solid rgba(128,128,128,0.1); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        
+        <div style="position: absolute; top: 8%; left: 0; right: 0; text-align: center; z-index: 2; pointer-events: none; padding: 0 4vw;" class="reveal-block">
+            <div class="section-tag">/ 03 — Process Simulation</div>
+            <h2 class="section-heading" style="font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; margin-top: 10px;">Digital Pre-Construction</h2>
+            <p class="section-sub" style="margin: 10px auto 0; max-width: 600px;">Experience a hyper-realistic visualization of our structural assembly process.</p>
+        </div>
+
+        <div id="house-animation-container" style="position: absolute; inset: 0; top: 15%; z-index: 1;"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 4 — CONTACT
+    ═══════════════════════════════════════════ -->
+    <section id="contact" class="home-section contact-section reveal-panel">
+        <div class="contact-inner">
+            <div class="contact-left reveal-block">
+                <div class="section-tag">/ 04 — Contact</div>
+                <h2 class="section-heading">Start a Project</h2>
+                <p class="section-sub">Whether you're envisioning a landmark tower, a city-scale infrastructure network, or a hyperscale datacenter — we're ready to engineer it.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <div class="contact-label">Headquarters</div>
+                            <div class="contact-val">BSD Tower, Smart City Zone, Addis Ababa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <form id="contact-form" class="modern-contact-form reveal-block">
+                <div class="input-container">
+                    <input type="text" id="name" required placeholder=" ">
+                    <label for="name">Identifier (Name)</label>
+                    <div class="underline"></div>
+                </div>
+                
+                <div class="input-container">
+                    <input type="email" id="email" required placeholder=" ">
+                    <label for="email">Network Route (Email)</label>
+                    <div class="underline"></div>
+                </div>
+                
+                <div class="input-container">
+                    <input type="text" id="subject" required placeholder=" ">
+                    <label for="subject">Designation (Subject)</label>
+                    <div class="underline"></div>
+                </div>
+                
+                <div class="input-container message-container">
+                    <textarea id="message" rows="5" required placeholder=" "></textarea>
+                    <label for="message">Data Payload (Message)</label>
+                    <div class="underline"></div>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    <span class="btn-text">Transmit Data</span>
+                    <div class="loader-wrap"><span class="loader"></span></div>
+                </button>
+                
+                <div class="success-msg hidden" id="success-msg">
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Transmission Successful. Connection Established.</span>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="home-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="noback2.png" alt="BSD Logo" class="footer-logo">
+                <span>BSD Design &amp; Management</span>
+            </div>
+            <div class="footer-links">
+                <a href="#top-hero">Home</a>
+                <a href="#about">About</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-copy">© 2026 BSD Design &amp; Management. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="nav.js?v=20260327c"></script>
+    <script src="home.js?v=20260329a"></script>
+    <script src="deep-gallery.js?v=20260327c"></script>
+    <script src="bsd-3d.js?v=20260327c"></script>
+    <script src="ai-engine.js?v=20260327c"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="house-builder.js?v=20260330b"></script>
+</body>
+</html>
+

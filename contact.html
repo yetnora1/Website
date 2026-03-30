@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Hub - BSD Design & Management</title>
+    <link rel="icon" href="noback2.png" type="image/png">
+    <link rel="shortcut icon" href="noback2.png" type="image/png">
+    <!-- Modern tech typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20260327c">
+    <link rel="stylesheet" href="nav.css?v=20260327c">
+    <link rel="stylesheet" href="contact.css?v=20260327c">
+    <link rel="stylesheet" href="dept-transitions.css?v=20260327c">
+    <link rel="stylesheet" href="ai-system.css?v=20260327c">
+    <script>
+        (function () {
+            let saved = null;
+            try { saved = localStorage.getItem('bsd-theme'); } catch (_) {}
+            const isDark = saved === 'dark';
+            document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            document.documentElement.classList.toggle('dark', isDark);
+            document.documentElement.classList.toggle('light', !isDark);
+        })();
+    </script>
+</head>
+<body>
+    <!-- Subtle Animated Background -->
+    <canvas id="contact-canvas"></canvas>
+
+    <!-- Global Navigation -->
+    <nav class="main-nav">
+        <div class="nav-logo">
+            <a href="index.html"><img src="noback2.png" alt="BSD Design Logo"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html">Departments</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Night Mode">🌙</button>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Split Layout -->
+    <main class="contact-content">
+        <div class="contact-wrapper">
+            
+            <!-- Left Info Panel -->
+            <div class="contact-left fade-slide">
+                <div class="left-header">
+                    <span class="dept-tag">Connect</span>
+                    <h2>Initiate Protocol</h2>
+                    <p>Establish a secure link with our global infrastructure divisions. Our network architects and structural engineers are standing by.</p>
+                </div>
+                
+                <div class="info-group">
+                    <div class="info-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"></path></svg>
+                        <span>+1 (800) 555-0199</span>
+                    </div>
+                    <div class="info-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <span>sys@bsd-design.net</span>
+                    </div>
+                    <div class="info-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span>Sector 7G, Cyber-Hub 04</span>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-icon" title="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg>
+                    </a>
+                    <a href="#" class="social-icon" title="Telegram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </a>
+                </div>
+
+                <!-- Interactive Map Placeholder -->
+                <div class="map-placeholder img-container">
+                    <img src="arch_d2.png" alt="Global Node Location">
+                    <div class="map-overlay">
+                        <span>[ VIEW REGIONAL GRID ]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Form Panel -->
+            <div class="contact-right fade-slide" style="transition-delay: 0.2s;">
+                <form id="contact-form">
+                    <div class="input-container">
+                        <input type="text" id="name" required placeholder=" ">
+                        <label for="name">Identifier (Name)</label>
+                        <div class="underline"></div>
+                    </div>
+                    
+                    <div class="input-container">
+                        <input type="email" id="email" required placeholder=" ">
+                        <label for="email">Network Route (Email)</label>
+                        <div class="underline"></div>
+                    </div>
+                    
+                    <div class="input-container">
+                        <input type="text" id="subject" required placeholder=" ">
+                        <label for="subject">Designation (Subject)</label>
+                        <div class="underline"></div>
+                    </div>
+                    
+                    <div class="input-container message-container">
+                        <textarea id="message" rows="5" required placeholder=" "></textarea>
+                        <label for="message">Data Payload (Message)</label>
+                        <div class="underline"></div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <span class="btn-text">Transmit Data</span>
+                        <div class="loader-wrap"><span class="loader"></span></div>
+                    </button>
+                    
+                    <div class="success-msg hidden" id="success-msg">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>Transmission Successful. Connection Established.</span>
+                    </div>
+                </form>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Floating Contact Bubble (Optional Feature) -->
+    <div class="floating-chat" title="Quick Message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+    </div>
+
+    <!-- Scripts -->
+    <script src="nav.js?v=20260327c"></script>
+    <script src="contact.js?v=20260327c"></script>
+    <script src="bsd-3d.js?v=20260327c"></script>
+    <script src="ai-engine.js?v=20260327c"></script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — BSD Design &amp; Management</title>
+    <link rel="icon" href="noback2.png" type="image/png">
+    <link rel="shortcut icon" href="noback2.png" type="image/png">
+    <meta name="description" content="Explore BSD's cutting-edge portfolio in Architecture, Civil Engineering, IT Solutions, and Sanitary Engineering across 4 continents.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20260328d">
+    <link rel="stylesheet" href="nav.css?v=20260328d">
+    <link rel="stylesheet" href="portfolio.css?v=20260328d">
+    <link rel="stylesheet" href="ai-system.css?v=20260328d">
+    <script>
+        (function () {
+            let s = null; try { s = localStorage.getItem('bsd-theme'); } catch (_) {}
+            const d = s !== 'light';
+            document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+            document.documentElement.classList.toggle('dark', d);
+            document.documentElement.classList.toggle('light', !d);
+        })();
+    </script>
+</head>
+<body class="portfolio-page">
+
+    <canvas id="port-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="main-nav glass-nav">
+        <div class="nav-logo">
+            <a href="index.html"><img src="noback2.png" alt="BSD Design Logo" id="nav-logo-img"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#departments">Departments</a></li>
+            <li><a href="portfolio.html" class="active">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Night Mode">🌙</button>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <!-- ══ HERO ══════════════════════════════════════════════════ -->
+    <section class="port-hero" id="port-hero">
+        <div class="ph-bg">
+            <div class="ph-radial ph-r1"></div>
+            <div class="ph-radial ph-r2"></div>
+            <div class="ph-grid"></div>
+        </div>
+        <div class="ph-content">
+            <div class="ph-eyebrow">
+                <div class="ph-eyebrow-line"></div>
+                <span class="ph-tag">/ Our Completed Work</span>
+                <div class="ph-eyebrow-line"></div>
+            </div>
+            <h1 class="ph-title">Engineering the<br><span class="ph-accent">Possible</span></h1>
+            <p class="ph-sub">A curated anthology of our most ambitious infrastructure and digital transformation projects — spanning architecture, civil, IT, and sanitary engineering across 4 continents.</p>
+            <div class="ph-stats">
+                <div class="ph-stat"><span class="ph-stat-n">10+</span><span class="ph-stat-l">Featured Works</span></div>
+                <div class="ph-stat-sep"></div>
+                <div class="ph-stat"><span class="ph-stat-n">4</span><span class="ph-stat-l">Departments</span></div>
+                <div class="ph-stat-sep"></div>
+                <div class="ph-stat"><span class="ph-stat-n">4</span><span class="ph-stat-l">Continents</span></div>
+            </div>
+        </div>
+        <div class="ph-scroll-cue">
+            <div class="ph-scroll-bar"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ══ FILTER DOCK ══════════════════════════════════════════ -->
+    <div class="filter-dock" id="filter-dock">
+        <div class="fd-inner">
+            <div class="fd-pills">
+                <button class="fd-pill active" data-filter="all" id="fd-all"><span class="fp-dot fd-all"></span>All</button>
+                <button class="fd-pill" data-filter="arch" id="fd-arch"><span class="fp-dot fd-arch"></span>Architecture</button>
+                <button class="fd-pill" data-filter="civil" id="fd-civil"><span class="fp-dot fd-civil"></span>Civil Engineering</button>
+                <button class="fd-pill" data-filter="it" id="fd-it"><span class="fp-dot fd-it"></span>IT Solutions</button>
+                <button class="fd-pill" data-filter="san" id="fd-san"><span class="fp-dot fd-san"></span>Sanitary</button>
+            </div>
+            <div class="fd-counter">
+                <span class="fdc-n" id="project-count">10</span>
+                <span class="fdc-l">Projects</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ PROJECT GRID ══════════════════════════════════════════ -->
+    <section class="port-grid-wrap" id="port-grid-wrap">
+        <div class="port-grid" id="port-grid">
+
+            <!-- 1: Zenith Spire — arch FEATURE -->
+            <article class="pg-item feature" data-dept="arch" data-id="0" tabindex="0" aria-label="The Zenith Spire — Architecture">
+                <div class="pg-card">
+                    <div class="pg-media"><img src="arch_zenith.png" alt="The Zenith Spire" loading="lazy"></div>
+                    <div class="pg-fx pg-fx-arch"></div>
+                    <div class="pg-overlay"></div>
+                    <div class="pg-hud"><span>SYS OK</span><span>DUBAI·UAE</span><span>145,000M²</span></div>
+                    <div class="pg-info">
+                        <span class="pg-dept-tag arch">Architecture</span>
+                        <h2 class="pg-title">The Zenith Spire</h2>
+                        <p class="pg-short">Hyper-modern residential monolith featuring vertical sky gardens and electrochromic smart glass.</p>
+                        <button class="pg-btn" data-id="0">Explore Project ↗</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2: Aurora Overpass — civil TALL -->
+            <article class="pg-item tall" data-dept="civil" data-id="1" tabindex="0" aria-label="Aurora Overpass — Civil Engineering">
+                <div class="pg-card">
+                    <div class="pg-media"><img src="civil_bridge_aurora.png" alt="Aurora Overpass" loading="lazy"></div>
+                    <div class="pg-fx pg-fx-civil"></div>
+                    <div class="pg-overlay"></div>
+                    <div class="pg-hud"><span>SYS OK</span><span>REYKJAVIK·IS</span><span>SPAN 3.2KM</span></div>
+                    <div class="pg-info">
+                        <span class="pg-dept-tag civil">Civil Engineering</span>
+                        <h2 class="pg-title">Aurora Overpass</h2>
+                        <p class="pg-short">Cable-stay bridge with chromatic luminescent stay cables that visualize real-time data.</p>
+                        <button class="pg-btn" data-id="1">Explore Project ↗</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3: Quantum Datacenter — it -->
+            <article class="pg-item" data-dept="it" data-id="2" tabindex="0" aria-label="Quantum Datacenter — IT Solutions">
+                <div class="pg-card">
+                    <div class="pg-media"><img src="cyber-security-monitoring-room-with-high-tech-equipment_482257-121606.jpg" alt="Quantum Datacenter" loading="lazy"></div>
+                    <div class="pg-fx pg-fx-it"></div>
+                    <div class="pg-overlay"></div>
+                    <div class="pg-hud"><span>SYS OK</span><span>LULEA·SE</span><span>12MW LOAD</span></div>
+                    <div class="pg-info">
+                        <span class="pg-dept-tag it">IT Solutions</span>
+                        <h2 class="pg-title">Quantum Datacenter</h2>
+                        <p class="pg-short">Liquid-cooled hyperscale infrastructure with AI-powered load management.</p>
+                        <button class="pg-btn" data-id="2">Explore Project ↗</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4: Luminous Pavilion — arch -->
+            <article class="pg-item" data-dept="arch" data-id="3" tabindex="0" aria-label="Luminous Pavilion — Architecture">
+                <div class="pg-card">
+                    <div class="pg-media"><img src="contemporary-islamic-architecture-with-clean-lines-minimalist-aesthetic_230068-14409.jpg" alt="Luminous Pavilion" loading="lazy"></div>
+                    <div class="pg-fx pg-fx-arch"></div>
+                    <div class="pg-overlay"></div>
+                    <div class="pg-hud"><span>SYS OK</span><span>DOHA·QA</span><span>4,200M²</span></div>
+                    <div class="pg-info">
+                        <span class="pg-dept-tag arch">Architecture</span>
+                        <h2 class="pg-title">Luminous Pavilion</h2>
+                        <p class="pg-short">Adaptive kinetic skin of 2,100 panels morphing with environmental data.</p>
+                        <button class="pg-btn" data-id="3">Explore Project ↗</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5: Nexus Purification — san WIDE -->
+            <article class="pg-item wide" data-dept="san" data-id="4" tabindex="0" aria-label="Nexus Purification — Sanitary Engineering">
+                <div class="pg-card">
+                    <div class="pg-media"><img src="sanitary_nexus.png" alt="Nexus Purification" loading="lazy"></div>
+                    <div class="pg-fx pg-fx-san"></div>
+                    <div class="pg-overlay"></div>
+                    <div class="pg-hud"><span>SYS OK</span><span>SINGAPORE·SG</span><span>8.4M LPD</span></div>
+                    <div class="pg-info">
+                        <span class="pg-dept-tag san">Sanitary Engineering</span>
+                        <h2 class="pg-title">Nexus Purification</h2>
+                        <p class="pg-short">7-stage molecular water scrubbing node integrated into a smart city grid achieving 99.98% purity.</p>
+                        <button class="pg-btn" data-id="4">Explore Project ↗</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6: Neon Metropolis — arch -->
+            <article class="pg-item" data-dept="arch" data-id="5" tabindex="0" aria-label="Neon Metropolis — Architecture">
+                <div class="pg-card">
+                    <div class="pg-media"><img src="contemporary-triangle-shape-design-modern-architecture-building-exterior_146508-379.jpg" alt="Neon Metropolis" loading="lazy"></div>
+                    <div class="pg-fx pg-fx-arch"></div>
+                    <div class="pg-overlay"></div>
+                    <div class="pg-hud"><span>SYS OK</span><span>TOKYO·JP</span><span>2.4KM²</span></div>
+                    <div class="pg-info">
+                        <span class="pg-dept-tag arch">Architecture</span>
+                        <h2 class="pg-title">Neon Metropolis</h2>
+                        <p class="pg-short">24-building neural-grid smart city district with cyber-brain energy management.</p>
+                        <button class="pg-btn" data-id="5">Explore Project ↗</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7: Axelborough Core — civil TALL -->
+            <article class="pg-item tall" data-dept="civil" data-id="6" tabindex="0" aria-label="Axelborough Core — Civil Engineering">
+                <div class="pg-card">
+                    <div class="pg-media"><img src="civil_heritage_axel.png" alt="Axelborough Core" loading="lazy"></div>
+                    <div class="pg-fx pg-fx-civil"></div>
+                    <div class="pg-overlay"></div>
+                    <div class="pg-hud"><span>SYS OK</span><span>COPENHAGEN·DK</span><span>HERITAGE</span></div>
+                    <div class="pg-info">
+                        <span class="pg-dept-tag civil">Civil Engineering</span>
+                        <h2 class="pg-title">Axelborough Core</h2>
+                        <p class="pg-short">Subterranean logistics hub excavated beneath 12 historic cast-iron city facades.</p>
+                        <button class="pg-btn" data-id="6">Explore Project ↗</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 8: Cyber-Shield — it -->
+            <article class="pg-item" data-dept="it" data-id="7" tabindex="0" aria-label="Project Cyber-Shield — IT Solutions">
+                <div class="pg-card">
+                    <div class="pg-media"><img src="cyber-defense-team-working-governmental-security-operations-center_482257-121495.jpg" alt="Cyber-Shield" loading="lazy"></div>
+                    <div class="pg-fx pg-fx-it"></div>
+                    <div class="pg-overlay"></div>
+                    <div class="pg-hud"><span>SYS OK</span><span>CLASSIFIED</span><span>HARDENED</span></div>
+                    <div class="pg-info">
+                        <span class="pg-dept-tag it">IT Solutions</span>
+                        <h2 class="pg-title">Cyber-Shield</h2>
+                        <p class="pg-short">Government-grade distributed sentinel network protecting national infrastructure.</p>
+                        <button class="pg-btn" data-id="7">Explore Project ↗</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 9: Smart Aqua-Nodes — san -->
+            <article class="pg-item" data-dept="san" data-id="8" tabindex="0" aria-label="Smart Aqua-Nodes — Sanitary Engineering">
+                <div class="pg-card">
+                    <div class="pg-media"><img src="bathroom-sink-faucet-no-humans-mirror-reflection-tiles-indoors_943272-600.jpg" alt="Smart Aqua-Nodes" loading="lazy"></div>
+                    <div class="pg-fx pg-fx-san"></div>
+                    <div class="pg-overlay"></div>
+                    <div class="pg-hud"><span>SYS OK</span><span>AUSTIN·US</span><span>1,200 NODES</span></div>
+                    <div class="pg-info">
+                        <span class="pg-dept-tag san">Sanitary Engineering</span>
+                        <h2 class="pg-title">Smart Aqua-Nodes</h2>
+                        <p class="pg-short">1,200 intelligent sensors monitoring 42 chemical parameters in real-time across the metro grid.</p>
+                        <button class="pg-btn" data-id="8">Explore Project ↗</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 10: Geometric Void — arch WIDE -->
+            <article class="pg-item wide" data-dept="arch" data-id="9" tabindex="0" aria-label="The Geometric Void — Architecture">
+                <div class="pg-card">
+                    <div class="pg-media"><img src="arch_void.png" alt="The Geometric Void" loading="lazy"></div>
+                    <div class="pg-fx pg-fx-arch"></div>
+                    <div class="pg-overlay"></div>
+                    <div class="pg-hud"><span>SYS OK</span><span>BERLIN·DE</span><span>12,500M²</span></div>
+                    <div class="pg-info">
+                        <span class="pg-dept-tag arch">Architecture</span>
+                        <h2 class="pg-title">The Geometric Void</h2>
+                        <p class="pg-short">Brutalist concrete museum using light as its primary building material; post-tensioned 35m cantilevers.</p>
+                        <button class="pg-btn" data-id="9">Explore Project ↗</button>
+                    </div>
+                </div>
+            </article>
+
+        </div><!-- /port-grid -->
+    </section>
+
+    <!-- ══ CTA ══════════════════════════════════════════════════ -->
+    <section class="port-cta">
+        <div class="port-cta-fx"></div>
+        <div class="port-cta-inner">
+            <span class="port-cta-tag">/ Ready to build?</span>
+            <h2 class="port-cta-title">Engineer the <span class="ph-accent">Future</span> With Us</h2>
+            <p class="port-cta-sub">Combining structural mastery with digital intelligence to deliver landmarks that inspire generations.</p>
+            <a href="contact.html" class="port-cta-btn">Start A Project →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="home-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="noback2.png" alt="BSD Logo" class="footer-logo">
+                <span>BSD Design &amp; Management</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-copy">© 2026 BSD Design &amp; Management. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- ══ FULLSCREEN MODAL ══════════════════════════════════════ -->
+    <div id="port-modal" class="port-modal" role="dialog" aria-modal="true" aria-label="Project Detail">
+        <div class="pm-backdrop" id="pm-backdrop"></div>
+        <div class="pm-shell">
+            <button class="pm-close" id="pm-close" aria-label="Close">✕</button>
+            <!-- Media Panel -->
+            <div class="pm-media-panel">
+                <div class="pm-media-inner" id="pm-media-inner"></div>
+                <div class="pm-dept-fx" id="pm-dept-fx"></div>
+                <div class="pm-scan-lines"></div>
+            </div>
+            <!-- Info Panel -->
+            <div class="pm-info-panel">
+                <div class="pm-info-scroll">
+                    <div class="pm-top-row">
+                        <span class="pm-dept-badge" id="pm-dept-badge">Department</span>
+                        <span class="pm-year">Completed 2025</span>
+                    </div>
+                    <h2 class="pm-title" id="pm-title">Project Title</h2>
+                    <div class="pm-rule"></div>
+                    <p class="pm-desc" id="pm-desc">Description</p>
+                    <div class="pm-specs">
+                        <div class="pm-spec"><span class="pm-spec-l">Location</span><span class="pm-spec-v" id="pm-loc">—</span></div>
+                        <div class="pm-spec"><span class="pm-spec-l">Scale</span><span class="pm-spec-v" id="pm-scale">—</span></div>
+                        <div class="pm-spec"><span class="pm-spec-l">Complexity</span><span class="pm-spec-v" id="pm-complex">—</span></div>
+                    </div>
+                    <a href="contact.html" class="pm-cta">Consult On Similar Project →</a>
+                </div>
+                <div class="pm-footer-bar">
+                    <button class="pm-arrow" id="pm-prev" aria-label="Previous">←</button>
+                    <span class="pm-counter"><span id="pm-cur">01</span><em>/</em><span id="pm-tot">10</span></span>
+                    <button class="pm-arrow" id="pm-next" aria-label="Next">→</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="nav.js?v=20260328d"></script>
+    <script src="portfolio.js?v=20260328d"></script>
+    <script src="bsd-3d.js?v=20260327c"></script>
+    <script src="ai-engine.js?v=20260327c"></script>
+</body>
+</html>

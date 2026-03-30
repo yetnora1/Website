@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Construction Animation</title>
+    <style>
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            background: linear-gradient(135deg, #e4e9f2 0%, #ffffff 100%); 
+        }
+        canvas { 
+            display: block; 
+        }
+    </style>
+</head>
+<body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        // Setup Scene
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0xe4e9f2, 0.025); // Modern clean fade in distance
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        document.body.appendChild(renderer.domElement);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(13, 10, 16);
+        camera.lookAt(0, 1.5, 0);
+
+        // Soft Lighting (Modern, minimal)
+        const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 0.6);
+        hemiLight.position.set(0, 20, 0);
+        scene.add(hemiLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        dirLight.position.set(8, 15, 10);
+        dirLight.castShadow = true;
+        dirLight.shadow.camera.left = -10;
+        dirLight.shadow.camera.right = 10;
+        dirLight.shadow.camera.top = 10;
+        dirLight.shadow.camera.bottom = -10;
+        dirLight.shadow.camera.near = 0.1;
+        dirLight.shadow.camera.far = 40;
+        dirLight.shadow.mapSize.width = 2048;
+        dirLight.shadow.mapSize.height = 2048;
+        dirLight.shadow.bias = -0.001;
+        scene.add(dirLight);
+
+        // Core Materials (White, Black, Blue accents)
+        const groundMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, metalness: 0.1 });
+        const dirtMat = new THREE.MeshStandardMaterial({ color: 0x1a1a24, roughness: 1.0, transparent: true, opacity: 0 });
+        const foundationMat = new THREE.MeshStandardMaterial({ color: 0x8892b0, roughness: 0.6 });
+        const columnMat = new THREE.MeshStandardMaterial({ color: 0x112240, roughness: 0.3 });
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0xf3f5f9, roughness: 0.2, transparent: true, opacity: 0, depthWrite: false });
+        const roofMat = new THREE.MeshStandardMaterial({ color: 0x0a192f, roughness: 0.5 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0x00d2ff, emissive: 0x0088ff, emissiveIntensity: 0.0, transparent: true, opacity: 0 });
+        const edgeMat = new THREE.LineBasicMaterial({ color: 0x00d2ff, transparent: true, opacity: 0, linewidth: 2 });
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        // 1. Empty Land (Ground Surface)
+        const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), groundMat);
+        ground.rotation.x = -Math.PI / 2;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // 2. Digging Phase Area
+        const dirtPatch = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 6.4), dirtMat);
+        dirtPatch.rotation.x = -Math.PI / 2;
+        dirtPatch.position.y = 0.01;
+        dirtPatch.receiveShadow = true;
+        group.add(dirtPatch);
+
+        // 3. Foundation Stage
+        const foundation = new THREE.Mesh(new THREE.BoxGeometry(6, 0.6, 6), foundationMat);
+        foundation.position.y = -0.3; // Starts hidden underground
+        foundation.castShadow = true;
+        foundation.receiveShadow = true;
+        group.add(foundation);
+
+        // 4. Columns / Pillars
+        const columnsGroup = new THREE.Group();
+        const colGeom = new THREE.BoxGeometry(0.5, 4.2, 0.5);
+        colGeom.translate(0, 2.1, 0); // Scale from bottom pivot
+        const positions = [
+            [-2.8, 0, -2.8], [2.8, 0, -2.8],
+            [-2.8, 0, 2.8], [2.8, 0, 2.8]
+        ];
+        positions.forEach(pos => {
+            const col = new THREE.Mesh(colGeom, columnMat);
+            col.position.set(...pos);
+            col.castShadow = true;
+            col.receiveShadow = true;
+            columnsGroup.add(col);
+        });
+        columnsGroup.position.y = 0.3; // Rests on top of foundation
+        columnsGroup.scale.y = 0.001; // Initially flat
+        group.add(columnsGroup);
+
+        // 5. Structure Formation (Walls)
+        const wallGroup = new THREE.Group();
+        const wallGeom = new THREE.BoxGeometry(5.4, 3.8, 5.4);
+        wallGeom.translate(0, 1.9, 0); // Scale from bottom
+        const walls = new THREE.Mesh(wallGeom, wallMat);
+        walls.castShadow = true;
+        walls.receiveShadow = true;
+        
+        // Glowing Edges
+        const edges = new THREE.EdgesGeometry(wallGeom);
+        const lines = new THREE.LineSegments(edges, edgeMat);
+        walls.add(lines);
+
+        // Windows setup
+        const windowGeom = new THREE.PlaneGeometry(2.2, 2.6);
+        const winFront = new THREE.Mesh(windowGeom, glassMat);
+        winFront.position.set(0, 2, 2.71);
+        walls.add(winFront);
+
+        const winBack = new THREE.Mesh(windowGeom, glassMat);
+        winBack.position.set(0, 2, -2.71);
+        winBack.rotation.y = Math.PI;
+        walls.add(winBack);
+
+        const winSideGeom = new THREE.PlaneGeometry(1.4, 2.6);
+        const winLeft = new THREE.Mesh(winSideGeom, glassMat);
+        winLeft.position.set(-2.71, 2, 0);
+        winLeft.rotation.y = -Math.PI / 2;
+        walls.add(winLeft);
+
+        const winRight = new THREE.Mesh(winSideGeom, glassMat);
+        winRight.position.set(2.71, 2, 0);
+        winRight.rotation.y = Math.PI / 2;
+        walls.add(winRight);
+
+        wallGroup.add(walls);
+        wallGroup.position.y = 0.3; // Base matches columns
+        wallGroup.scale.y = 0.001;
+        group.add(wallGroup);
+
+        // 6. Roof Assembly
+        const roofGroup = new THREE.Group();
+        // Pyramid/Hip roof
+        const roofGeom = new THREE.ConeGeometry(5.2, 1.8, 4);
+        roofGeom.rotateY(Math.PI / 4);
+        roofGeom.translate(0, 0.9, 0);
+        const roof = new THREE.Mesh(roofGeom, roofMat);
+        roof.castShadow = true;
+        roof.receiveShadow = true;
+        roofGroup.add(roof);
+        
+        // Roof Base Rim
+        const roofRimGeom = new THREE.BoxGeometry(6.6, 0.3, 6.6);
+        roofRimGeom.translate(0, 0.15, 0);
+        const roofRim = new THREE.Mesh(roofRimGeom, roofMat);
+        roofRim.castShadow = true;
+        roofGroup.add(roofRim);
+
+        roofGroup.position.y = 10; // Start high up
+        roofGroup.visible = false;
+        group.add(roofGroup);
+
+        // Tech Subtle Particles (Dust effects)
+        const particleCount = 200;
+        const pGeom = new THREE.BufferGeometry();
+        const pPos = new Float32Array(particleCount * 3);
+        const pVel = [];
+        for(let i=0; i<particleCount; i++) {
+            pPos[i*3] = (Math.random() - 0.5) * 10;
+            pPos[i*3+1] = Math.random() * 3;
+            pPos[i*3+2] = (Math.random() - 0.5) * 10;
+            pVel.push({
+                y: Math.random() * 0.02 + 0.01,
+                x: (Math.random() - 0.5) * 0.01,
+                z: (Math.random() - 0.5) * 0.01
+            });
+        }
+        pGeom.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0x00d2ff, size: 0.06, transparent: true, opacity: 0, blending: THREE.AdditiveBlending });
+        const particles = new THREE.Points(pGeom, pMat);
+        group.add(particles);
+
+        // ==========================================
+        // ANIMATION TIMELINE (Total: ~8s, seamless loop)
+        // ==========================================
+        const tl = gsap.timeline({ repeat: -1, yoyo: true, repeatDelay: 1.5 });
+        
+        // 2. Digging Phase (0 - 1s)
+        tl.to(dirtMat, { opacity: 0.9, duration: 1, ease: "power2.inOut" }, 0.5)
+          .to(pMat, { opacity: 0.6, duration: 0.8, ease: "power1.inOut" }, 0.5);
+
+        // 3. Foundation Stage (1.5 - 2.5s)
+        tl.to(foundation.position, { y: 0.3, duration: 1.2, ease: "back.out(1.5)" }, 1.5);
+
+        // 4. Columns (2.5 - 3.5s)
+        tl.to(columnsGroup.scale, { y: 1, duration: 1.2, ease: "power3.inOut" }, 2.5);
+
+        // 5. Structure Formation (3.5 - 5s)
+        tl.to(wallGroup.scale, { y: 1, duration: 1.5, ease: "power2.inOut" }, 3.5)
+          .to(wallMat, { opacity: 1, duration: 1, ease: "power1.inOut" }, 3.8)
+          .to(edgeMat, { opacity: 0.8, duration: 1.2, ease: "power1.inOut" }, 3.8)
+          .set(wallMat, { depthWrite: true }, 4.5); // Fixes transparency drawing order
+
+        // 6. Roof Assembly (4.5 - 5.5s)
+        tl.set(roofGroup, { visible: true }, 4.0)
+          .to(roofGroup.position, { y: 4.1, duration: 1.5, ease: "bounce.out" }, 4.5)
+          .to(pMat, { opacity: 0, duration: 1, ease: "power1.inOut" }, 4.5); // Clear dust
+
+        // 7. Final House Lighting & Polish (5.5 - 6.5s)
+        tl.to(glassMat, { opacity: 0.85, duration: 1, ease: "power2.inOut" }, 5.5)
+          .to(glassMat, { emissiveIntensity: 0.7, duration: 1, ease: "power1.inOut" }, 5.5)
+          .to(dirLight.position, { x: 12, y: 15, z: -5, duration: 2.5, ease: "power1.inOut" }, 4.5) // Light sweep
+          .to(edgeMat, { opacity: 0, duration: 1.5, ease: "power1.inOut" }, 6.0); // Clean tech structure
+
+        // Gentle Camera Movement
+        gsap.to(camera.position, {
+            x: 10, y: 7, z: 14,
+            duration: 9,
+            ease: "power1.inOut",
+            repeat: -1,
+            yoyo: true
+        });
+
+        // Loop / Render Map
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Subtle Dust Movement
+            if (pMat.opacity > 0) {
+                const positions = particles.geometry.attributes.position.array;
+                for(let i=0; i<particleCount; i++) {
+                    positions[i*3] += pVel[i].x;
+                    positions[i*3+1] += pVel[i].y;
+                    positions[i*3+2] += pVel[i].z;
+                    if(positions[i*3+1] > 8) {
+                        positions[i*3+1] = 0;
+                    }
+                }
+                particles.geometry.attributes.position.needsUpdate = true;
+            }
+
+            // Cinematic slight hovering
+            const time = clock.getElapsedTime();
+            group.position.y = Math.sin(time * 0.8) * 0.05;
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Responsive Resizing
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

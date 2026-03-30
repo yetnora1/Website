@@ -1,0 +1,30 @@
+/* ================================================================
+   civil.css — Civil Engineering Department Page, Theme-Aware
+   ================================================================ */
+
+#civil-canvas {
+    position: fixed; inset: 0;
+    width: 100vw; height: 100vh;
+    z-index: 1;
+    background: transparent;
+}
+
+.slideshow { z-index: 5; }
+.main-nav  { z-index: 1000; }
+
+/* Civil Engineering accent — amber/orange */
+:root {
+    --accent-blue: #ffaa00;
+    --accent-blue-light: rgba(255, 170, 0, 0.12);
+    --accent-glow: rgba(255, 170, 0, 0.35);
+    --border-accent: rgba(255, 170, 0, 0.22);
+    --cta-color: #ffaa00;
+}
+
+html.dark {
+    --accent-blue: #ffaa00;
+    --accent-blue-light: rgba(255, 170, 0, 0.14);
+    --accent-glow: rgba(255, 170, 0, 0.40);
+    --border-accent: rgba(255, 170, 0, 0.25);
+    --cta-color: #ffaa00;
+}

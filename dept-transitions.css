@@ -1,0 +1,188 @@
+/* ================================================================
+   dept-transitions.css — High-End Thematic Transition Engine
+   ================================================================ */
+
+#dept-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+    visibility: hidden;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#dept-wipe.run {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.wipe-layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform, opacity;
+}
+
+/* ── 1. ARCHITECTURE: Blueprint Unfold ────────────────────────── */
+.wipe-arch {
+    background: #002b5c;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    perspective: 2000px;
+    opacity: 0;
+}
+
+.wipe-arch .blueprint-panel {
+    background: 
+        linear-gradient(rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+        #001a33;
+    background-size: 50px 50px;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    transform-origin: center;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+}
+
+.run.arch-style .wipe-arch {
+    opacity: 1;
+    animation: archFade 1.6s ease both;
+}
+
+.run.arch-style .blueprint-panel {
+    animation: archUnfold 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes archFade {
+    0%   { opacity: 0; }
+    15%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes archUnfold {
+    0%   { transform: rotateX(110deg) rotateY(20deg) scale(0.6); opacity: 0; filter: blur(5px); }
+    100% { transform: rotateX(0deg) rotateY(0deg) scale(1); opacity: 1; filter: blur(0); }
+}
+
+/* ── 2. CIVIL: Structural Slide ───────────────────────────────── */
+.wipe-civil {
+    display: flex;
+    flex-direction: column;
+}
+
+.civil-beam {
+    height: 25%;
+    width: 100%;
+    background: linear-gradient(90deg, #111, #222, #111);
+    border-bottom: 2px solid rgba(255, 160, 0, 0.3);
+    position: relative;
+    transform: translateX(-100%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.civil-beam::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,160,0,0.1), transparent);
+}
+
+.run.civil-style .civil-beam {
+    animation: beamSlide 1.4s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+}
+
+.run.civil-style .civil-beam:nth-child(2) { animation-delay: 0.1s; }
+.run.civil-style .civil-beam:nth-child(3) { animation-delay: 0.2s; }
+.run.civil-style .civil-beam:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes beamSlide {
+    0%   { transform: translateX(-100%); }
+    45%, 55% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+}
+
+/* ── 3. IT: Digital Flow ──────────────────────────────────────── */
+.wipe-it {
+    background: #000810;
+    opacity: 0;
+}
+
+.it-circuit {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 250%; height: 2px;
+    background: linear-gradient(90deg, transparent, #00ff88, #00eaff, transparent);
+    transform: translate(-50%, -50%) rotate(var(--rot));
+    opacity: 0;
+    filter: drop-shadow(0 0 10px #00eaff);
+}
+
+.run.it-style .wipe-it {
+    animation: itBg 1.5s ease both;
+}
+
+.run.it-style .it-circuit {
+    animation: ditigalFlow 1.2s cubic-bezier(0.2, 1, 0.2, 1) both;
+    animation-delay: var(--del);
+}
+
+@keyframes itBg {
+    0% { opacity: 0; }
+    20%, 80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes ditigalFlow {
+    0% { transform: translate(-50%, -50%) rotate(var(--rot)) scaleX(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translate(-50%, -50%) rotate(var(--rot)) scaleX(1); opacity: 0; }
+}
+
+/* ── 4. SANITARY: Fluid Wipe ──────────────────────────────────── */
+.wipe-sanitary {
+    background: linear-gradient(135deg, #001a33 0%, #003366 100%);
+    clip-path: circle(0% at 50% 50%);
+    position: relative;
+}
+.wipe-sanitary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 212, 170, 0.2), transparent 70%);
+}
+
+.run.sanitary-style .wipe-sanitary {
+    animation: fluidWave 1.6s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+
+@keyframes fluidWave {
+    0%   { clip-path: circle(0% at 50% 50%); }
+    50%  { clip-path: circle(100% at 50% 50%); }
+    100% { clip-path: circle(0% at 50% 50%); }
+}
+
+/* ── Progress Indicators ──────────────────────────────────────── */
+.dept-loader {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0;
+}
+
+.run .dept-loader {
+    animation: loaderFade 1.5s ease both;
+}
+
+@keyframes loaderFade {
+    0%, 100% { opacity: 0; }
+    30%, 70% { opacity: 1; }
+}

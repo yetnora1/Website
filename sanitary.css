@@ -1,0 +1,104 @@
+/* ================================================================
+   sanitary.css — Sanitary Engineering Department Page, Theme-Aware
+   ================================================================ */
+
+#sanitary-canvas {
+    position: fixed; inset: 0;
+    width: 100vw; height: 100vh;
+    z-index: 1;
+    background: transparent;
+}
+
+.slideshow { z-index: 5; }
+.main-nav  { z-index: 1000; }
+
+/* Sanitary Engineering accent — teal/aqua */
+:root {
+    --accent-blue: #00b894;
+    --accent-blue-light: rgba(0, 184, 148, 0.12);
+    --accent-glow: rgba(0, 184, 148, 0.35);
+    --border-accent: rgba(0, 184, 148, 0.22);
+    --cta-color: #00b894;
+}
+
+html.dark {
+    --accent-blue: #00d4aa;
+    --accent-blue-light: rgba(0, 212, 170, 0.12);
+    --accent-glow: rgba(0, 212, 170, 0.40);
+    --border-accent: rgba(0, 212, 170, 0.22);
+    --cta-color: #00d4aa;
+}
+
+/* ── Custom Gallery Grid for Sanitary Details ── */
+.center-gallery-info {
+    position: absolute;
+    top: 50% !important;
+    left: 50%;
+    transform: translate(-50%, -50%) !important;
+    bottom: auto !important;
+    width: 90vw !important;
+    max-width: 1400px !important;
+    padding: 20px !important;
+    text-align: center;
+}
+
+.center-gallery-info .slide-counter {
+    justify-content: center;
+}
+
+.center-gallery-info .slide-counter::before {
+    display: none;
+}
+
+.sanitary-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 35px;
+    width: 100%;
+}
+
+.sg-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sg-img:hover {
+    transform: scale(1.04) translateY(-4px);
+    box-shadow: 0 12px 25px var(--accent-glow);
+    border-color: var(--accent-blue);
+    z-index: 2;
+    position: relative;
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+    .sanitary-gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .center-gallery-info {
+        top: auto !important;
+        bottom: 20px !important;
+        transform: translate(-50%, 0) !important;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+    .sanitary-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .sanitary-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}

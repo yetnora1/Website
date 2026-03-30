@@ -1,0 +1,918 @@
+/* ================================================================
+   CINEMATIC FULLSCREEN SLIDESHOW — v2.0
+   Effect: Depth Zoom + Parallax Fade with layered elements
+   ================================================================ */
+
+/* ── Body lock ────────────────────────────────────────────────── */
+body {
+    overflow: hidden !important;
+    height: 100vh !important;
+}
+
+/* ── Slideshow container ──────────────────────────────────────── */
+.slideshow {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: var(--bg-body);
+    background-color: var(--bg-base);
+    perspective: 1200px;
+    perspective-origin: 50% 50%;
+    overflow: hidden;
+    transition: background-color 0.45s ease, background 0.45s ease;
+}
+
+.slideshow::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(-125%);
+    background:
+        linear-gradient(132deg,
+            rgba(1, 6, 12, 0.98) 0%,
+            rgba(3, 18, 36, 0.95) 48%,
+            rgba(0, 174, 255, 0.28) 72%,
+            rgba(1, 6, 12, 0.98) 100%);
+}
+
+.slideshow.filter-wipe::after {
+    animation: slideshowFilterWipeForward 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slideshow.filter-wipe-rev::after {
+    animation: slideshowFilterWipeBackward 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideshowFilterWipeForward {
+    0%   { transform: translateX(-125%); opacity: 0.95; }
+    55%  { transform: translateX(0%);    opacity: 0.9; }
+    100% { transform: translateX(125%);  opacity: 0; }
+}
+
+@keyframes slideshowFilterWipeBackward {
+    0%   { transform: translateX(125%); opacity: 0.95; }
+    55%  { transform: translateX(0%);   opacity: 0.9; }
+    100% { transform: translateX(-125%); opacity: 0; }
+}
+
+/* ── Ambient particle canvas (injected by JS) ─────────────────── */
+#slide-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+/* ── Each slide ───────────────────────────────────────────────── */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity, transform, filter;
+    transform-origin: center center;
+}
+
+.slideshow,
+.slide,
+.slide-media,
+.slide-bg,
+.slide-video {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+
+.slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+}
+
+/* ── Image Wipe Overlay ──────────────────────────────────────── */
+.slide::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(-120%);
+    background:
+        linear-gradient(130deg,
+            rgba(1, 5, 12, 0.98) 0%,
+            rgba(3, 20, 40, 0.96) 45%,
+            rgba(0, 174, 255, 0.35) 70%,
+            rgba(1, 5, 12, 0.98) 100%);
+}
+
+/* FORWARD */
+.slide.enter-forward {
+    animation: cinEnterForward 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.slide.leave-forward {
+    animation: cinLeaveForward 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 3;
+}
+
+/* BACKWARD */
+.slide.enter-backward {
+    animation: cinEnterBackward 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.slide.leave-backward {
+    animation: cinLeaveBackward 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 3;
+}
+
+.slide.enter-forward::before {
+    opacity: 1;
+    animation: slideWipeSweepForward 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide.enter-backward::before {
+    opacity: 1;
+    animation: slideWipeSweepBackward 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cinEnterForward {
+    0%   { opacity: 0; transform: perspective(1400px) translateX(12%) rotateY(-18deg) rotateX(6deg) scale(1.14); filter: brightness(0.72); }
+    62%  { opacity: 1; transform: perspective(1400px) translateX(0.8%) rotateY(-2deg) rotateX(1deg) scale(1.04); filter: brightness(0.95); }
+    100% { opacity: 1; transform: perspective(1400px) translateX(0) rotateY(0deg) rotateX(0deg) scale(1); filter: brightness(1); }
+}
+@keyframes cinLeaveForward {
+    0%   { opacity: 1; transform: perspective(1400px) translateX(0) rotateY(0deg) rotateX(0deg) scale(1); filter: brightness(1); }
+    100% { opacity: 0; transform: perspective(1400px) translateX(-11%) rotateY(14deg) rotateX(-6deg) scale(1.1); filter: brightness(1.2); }
+}
+
+@keyframes cinEnterBackward {
+    0%   { opacity: 0; transform: perspective(1400px) translateX(-12%) rotateY(18deg) rotateX(6deg) scale(1.14); filter: brightness(0.72); }
+    62%  { opacity: 1; transform: perspective(1400px) translateX(-0.8%) rotateY(2deg) rotateX(1deg) scale(1.04); filter: brightness(0.95); }
+    100% { opacity: 1; transform: perspective(1400px) translateX(0) rotateY(0deg) rotateX(0deg) scale(1); filter: brightness(1); }
+}
+@keyframes cinLeaveBackward {
+    0%   { opacity: 1; transform: perspective(1400px) translateX(0) rotateY(0deg) rotateX(0deg) scale(1); filter: brightness(1); }
+    100% { opacity: 0; transform: perspective(1400px) translateX(11%) rotateY(-14deg) rotateX(-6deg) scale(1.1); filter: brightness(1.2); }
+}
+
+@keyframes slideWipeSweepForward {
+    0%   { transform: translateX(-120%); opacity: 0.95; }
+    50%  { transform: translateX(0%);    opacity: 0.92; }
+    100% { transform: translateX(120%);  opacity: 0; }
+}
+
+@keyframes slideWipeSweepBackward {
+    0%   { transform: translateX(120%); opacity: 0.95; }
+    50%  { transform: translateX(0%);   opacity: 0.92; }
+    100% { transform: translateX(-120%); opacity: 0; }
+}
+
+
+/* ── Cinematic entrance on page load ─────────────────────────── */
+.slide.cinematic-intro {
+    animation: cinematicIntro 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes cinematicIntro {
+    0%   { opacity: 0; transform: scale(1.2); filter: brightness(0.3); }
+    40%  { opacity: 0.7;                      filter: brightness(0.8); }
+    100% { opacity: 1; transform: scale(1);   filter: brightness(1); }
+}
+
+/* ── Background media layer (image + video) ───────────────────── */
+.slide-media,
+.slide-bg,
+.slide-video {
+    position: absolute;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    will-change: transform, opacity, filter;
+    transition: transform 0.12s linear;
+    backface-visibility: hidden;
+    transform: translateZ(0) scale(1.02);
+}
+
+.slide-media {
+    object-fit: cover;
+    object-position: center;
+}
+
+.slide-bg {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: saturate(1.06) contrast(1.04);
+}
+
+.slide-video {
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    background: #050914;
+    filter: saturate(1.06) contrast(1.05);
+}
+
+.slide.enter-forward .slide-media,
+.slide.enter-forward .slide-bg,
+.slide.enter-forward .slide-video {
+    animation: bgWipeInForward 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide.leave-forward .slide-media,
+.slide.leave-forward .slide-bg,
+.slide.leave-forward .slide-video {
+    animation: bgWipeOutForward 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide.enter-backward .slide-media,
+.slide.enter-backward .slide-bg,
+.slide.enter-backward .slide-video {
+    animation: bgWipeInBackward 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide.leave-backward .slide-media,
+.slide.leave-backward .slide-bg,
+.slide.leave-backward .slide-video {
+    animation: bgWipeOutBackward 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Ken-Burns subtle slow drift when active (outside transition classes) */
+.slide.active:not(.enter-forward):not(.enter-backward):not(.leave-forward):not(.leave-backward) .slide-media,
+.slide.active:not(.enter-forward):not(.enter-backward):not(.leave-forward):not(.leave-backward) .slide-bg,
+.slide.active:not(.enter-forward):not(.enter-backward):not(.leave-forward):not(.leave-backward) .slide-video {
+    animation: kenBurns 13s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+}
+@keyframes kenBurns {
+    0%   { transform: translate3d(0, 0, 0) scale(1.02); }
+    40%  { transform: translate3d(-1.1%, -0.7%, 0) scale(1.07); }
+    100% { transform: translate3d(0.8%, -1.2%, 0) scale(1.09); }
+}
+
+@keyframes bgWipeInForward {
+    0%   { clip-path: inset(0 0 0 100%); transform: scale(1.18) translateX(2.6%) rotate(0.4deg); opacity: 0.8; }
+    100% { clip-path: inset(0 0 0 0%);   transform: scale(1.03) translateX(0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes bgWipeOutForward {
+    0%   { clip-path: inset(0 0 0 0%);    transform: scale(1.03) translateX(0) rotate(0deg); opacity: 1; }
+    100% { clip-path: inset(0 100% 0 0%); transform: scale(1.13) translateX(-2.2%) rotate(-0.4deg); opacity: 0.84; }
+}
+
+@keyframes bgWipeInBackward {
+    0%   { clip-path: inset(0 100% 0 0%); transform: scale(1.18) translateX(-2.6%) rotate(-0.4deg); opacity: 0.8; }
+    100% { clip-path: inset(0 0 0 0%);    transform: scale(1.03) translateX(0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes bgWipeOutBackward {
+    0%   { clip-path: inset(0 0 0 0%);    transform: scale(1.03) translateX(0) rotate(0deg); opacity: 1; }
+    100% { clip-path: inset(0 0 0 100%);  transform: scale(1.13) translateX(2.2%) rotate(0.4deg); opacity: 0.84; }
+}
+
+/* ── Cinematic gradient overlays ────────────────────────────────
+   Bottom heavy dark + side vignettes for drama               */
+.slide-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top,
+            rgba(1, 5, 12, 0.96) 0%,
+            rgba(1, 8, 18, 0.82) 18%,
+            rgba(1, 8, 18, 0.42) 38%,
+            rgba(1, 8, 18, 0.08) 58%,
+            rgba(1, 8, 18, 0) 76%),
+        radial-gradient(circle at 66% 14%, rgba(0, 229, 255, 0.15), transparent 55%),
+        linear-gradient(120deg, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.16) 42%, rgba(0, 0, 0, 0.38) 100%);
+    transition: background 0.45s ease, opacity 0.45s ease;
+    will-change: opacity;
+}
+
+.slide.active .slide-overlay {
+    animation: overlayBreathe 8.5s ease-in-out infinite;
+}
+
+@keyframes overlayBreathe {
+    0%, 100% { opacity: 0.96; }
+    50%      { opacity: 0.86; }
+}
+
+/* ── Description panel (Bottom overlay) ───────────────────────── */
+.slide-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    width: min(960px, 96vw);
+    max-width: 960px;
+    padding: clamp(16px, 2.8vw, 34px) clamp(18px, 5vw, 86px) clamp(24px, 5.2vh, 56px);
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.986);
+    will-change: opacity, transform;
+}
+
+.slide-info::before {
+    content: '';
+    position: absolute;
+    left: -8vw;
+    right: -8vw;
+    bottom: -28px;
+    top: -120px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        rgba(1, 5, 12, 0.94) 0%,
+        rgba(1, 8, 18, 0.76) 30%,
+        rgba(1, 8, 18, 0.3) 66%,
+        rgba(1, 8, 18, 0) 100%
+    );
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Info panel animations in sync with slide */
+.slide.active:not(.enter-forward):not(.enter-backward):not(.leave-forward):not(.leave-backward) .slide-info {
+    animation: infoReveal 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.48s forwards;
+}
+
+.slide.enter-forward .slide-info,
+.slide.enter-backward .slide-info {
+    animation: infoReveal 0.88s cubic-bezier(0.16, 1, 0.3, 1) 0.26s forwards;
+}
+
+.slide.leave-forward .slide-info,
+.slide.leave-backward .slide-info {
+    animation: infoExit 0.34s ease forwards;
+}
+
+@keyframes infoReveal {
+    from { opacity: 0; transform: translate3d(0, 34px, 0) scale(0.982); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes infoExit {
+    to { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.99); }
+}
+
+.slide-info > * {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+    will-change: transform, opacity;
+}
+
+.slide.active .slide-info > * {
+    animation: slideTextLineIn 0.76s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slide.active .slide-info > *:nth-child(1) { animation-delay: 0.3s; }
+.slide.active .slide-info > *:nth-child(2) { animation-delay: 0.39s; }
+.slide.active .slide-info > *:nth-child(3) { animation-delay: 0.48s; }
+.slide.active .slide-info > *:nth-child(4) { animation-delay: 0.57s; }
+.slide.active .slide-info > *:nth-child(5) { animation-delay: 0.66s; }
+
+.slide.leave-forward .slide-info > *,
+.slide.leave-backward .slide-info > * {
+    animation: slideTextLineOut 0.32s ease forwards;
+}
+
+@keyframes slideTextLineIn {
+    from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.985); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes slideTextLineOut {
+    to { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.99); }
+}
+
+/* ── Department-specific transition systems ───────────────────── */
+body.dept-arch .slide.enter-forward,
+body.dept-arch .slide.enter-backward {
+    transform-origin: center center;
+    animation-duration: 1.14s;
+}
+
+body.dept-arch .slide.enter-forward {
+    animation-name: archEnterBlueprint;
+}
+
+body.dept-arch .slide.enter-backward {
+    animation-name: archEnterBlueprintRev;
+}
+
+body.dept-arch .slide.enter-forward::before,
+body.dept-arch .slide.enter-backward::before {
+    background:
+        linear-gradient(rgba(0, 229, 255, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.16) 1px, transparent 1px),
+        linear-gradient(130deg, rgba(0, 24, 50, 0.98) 0%, rgba(0, 47, 95, 0.88) 100%);
+    background-size: 36px 36px, 36px 36px, 100% 100%;
+}
+
+@keyframes archEnterBlueprint {
+    0%   { opacity: 0; transform: perspective(1500px) translateX(12%) rotateY(-16deg) rotateX(5deg) scale(1.1); filter: brightness(0.72); }
+    100% { opacity: 1; transform: perspective(1500px) translateX(0) rotateY(0deg) rotateX(0deg) scale(1); filter: brightness(1); }
+}
+
+@keyframes archEnterBlueprintRev {
+    0%   { opacity: 0; transform: perspective(1500px) translateX(-12%) rotateY(16deg) rotateX(5deg) scale(1.1); filter: brightness(0.72); }
+    100% { opacity: 1; transform: perspective(1500px) translateX(0) rotateY(0deg) rotateX(0deg) scale(1); filter: brightness(1); }
+}
+
+body.dept-civil .slide.enter-forward::before,
+body.dept-civil .slide.enter-backward::before {
+    background: linear-gradient(
+        90deg,
+        rgba(18, 18, 18, 0.98) 0%,
+        rgba(255, 170, 0, 0.34) 48%,
+        rgba(18, 18, 18, 0.98) 100%
+    );
+}
+
+body.dept-civil .slide.enter-forward::before {
+    animation: civilBeamWipeForward 1.06s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+body.dept-civil .slide.enter-backward::before {
+    animation: civilBeamWipeBackward 1.06s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes civilBeamWipeForward {
+    0%   { transform: translateX(-120%) scaleX(0.85); opacity: 0.98; }
+    55%  { transform: translateX(0) scaleX(1); opacity: 0.9; }
+    100% { transform: translateX(120%) scaleX(0.85); opacity: 0; }
+}
+
+@keyframes civilBeamWipeBackward {
+    0%   { transform: translateX(120%) scaleX(0.85); opacity: 0.98; }
+    55%  { transform: translateX(0) scaleX(1); opacity: 0.9; }
+    100% { transform: translateX(-120%) scaleX(0.85); opacity: 0; }
+}
+
+body.dept-it .slide.enter-forward,
+body.dept-it .slide.enter-backward {
+    animation-duration: 0.98s;
+}
+
+body.dept-it .slide.enter-forward::before,
+body.dept-it .slide.enter-backward::before {
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 255, 170, 0.06) 0 10px,
+            rgba(0, 0, 0, 0) 10px 24px
+        ),
+        linear-gradient(130deg, rgba(0, 16, 10, 0.98), rgba(0, 90, 56, 0.72));
+}
+
+body.dept-it .slide.enter-forward::before {
+    animation: itDataFlowForward 1s cubic-bezier(0.2, 1, 0.2, 1) forwards;
+}
+
+body.dept-it .slide.enter-backward::before {
+    animation: itDataFlowBackward 1s cubic-bezier(0.2, 1, 0.2, 1) forwards;
+}
+
+@keyframes itDataFlowForward {
+    0%   { transform: translateX(-120%); opacity: 0.95; filter: blur(1px); }
+    35%  { transform: translateX(-10%); opacity: 0.9; filter: blur(0); }
+    100% { transform: translateX(120%); opacity: 0; filter: blur(1px); }
+}
+
+@keyframes itDataFlowBackward {
+    0%   { transform: translateX(120%); opacity: 0.95; filter: blur(1px); }
+    35%  { transform: translateX(10%); opacity: 0.9; filter: blur(0); }
+    100% { transform: translateX(-120%); opacity: 0; filter: blur(1px); }
+}
+
+body.dept-sanitary .slide.enter-forward::before,
+body.dept-sanitary .slide.enter-backward::before {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(0, 212, 170, 0.24), transparent 62%),
+        linear-gradient(135deg, rgba(0, 20, 36, 0.98), rgba(0, 92, 105, 0.8));
+}
+
+body.dept-sanitary .slide.enter-forward::before {
+    animation: sanitaryWaveForward 1.14s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+body.dept-sanitary .slide.enter-backward::before {
+    animation: sanitaryWaveBackward 1.14s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+@keyframes sanitaryWaveForward {
+    0%   { clip-path: ellipse(0% 44% at 100% 50%); opacity: 0.94; }
+    50%  { clip-path: ellipse(70% 70% at 50% 50%); opacity: 0.92; }
+    100% { clip-path: ellipse(0% 44% at 0% 50%); opacity: 0; }
+}
+
+@keyframes sanitaryWaveBackward {
+    0%   { clip-path: ellipse(0% 44% at 0% 50%); opacity: 0.94; }
+    50%  { clip-path: ellipse(70% 70% at 50% 50%); opacity: 0.92; }
+    100% { clip-path: ellipse(0% 44% at 100% 50%); opacity: 0; }
+}
+
+/* ── Typography ──────────────────────────────────────────────── */
+.slide-counter {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent-blue, #00e5ff);
+    margin-bottom: 12px;
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Animated line before counter */
+.slide-counter::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--accent-blue, #00e5ff);
+    opacity: 0.7;
+}
+
+.slide-info h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2.05rem, 5vw, 4.5rem);
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(to bottom, #ffffff 28%, var(--accent-blue, #00e5ff) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Light mode: dark slide text for readability over bright backgrounds */
+html:not(.dark) .slide-info h2 {
+    text-shadow: 0 4px 26px rgba(0, 0, 0, 0.62);
+}
+
+.slide-info p {
+    font-size: clamp(0.9rem, 1.24vw, 1.08rem);
+    color: rgba(240, 246, 255, 0.9);
+    max-width: 680px;
+    line-height: 1.58;
+    font-weight: 500;
+    margin-bottom: 20px;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 14px rgba(0,0,0,0.45);
+}
+
+html:not(.dark) .slide-info p {
+    color: rgba(245, 248, 255, 0.95);
+}
+
+.slide-info .dept-tag {
+    background: rgba(0, 0, 0, 0.34);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset;
+}
+
+/* ── CTA Button ──────────────────────────────────────────────── */
+.slide-info .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 30px;
+    background: rgba(0,0,0,0.4);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 3px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.slide-info .action-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent-blue, #00e5ff);
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: -1;
+}
+
+.slide-info .action-btn:hover {
+    color: #000;
+    border-color: var(--accent-blue, #00e5ff);
+    box-shadow: 0 0 25px var(--accent-glow, rgba(0,229,255,0.4));
+}
+.slide-info .action-btn:hover::before { transform: translateX(0); }
+
+/* ── Progress Dots ───────────────────────────────────────────── */
+.slide-dots {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.dot::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    transition: border-color 0.4s ease;
+}
+
+.dot.active {
+    background: var(--accent-blue, #00e5ff);
+    box-shadow: 0 0 10px var(--accent-blue, #00e5ff);
+    transform: scale(1.6);
+}
+.dot.active::after { border-color: rgba(0,229,255,0.3); }
+
+/* ── Arrow Navigation ────────────────────────────────────────── */
+.slide-nav {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.slide-arrow {
+    width: 46px;
+    height: 46px;
+    background: rgba(0,0,0,0.30);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.80);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(12px);
+    user-select: none;
+}
+
+.slide-arrow:hover {
+    background: rgba(0,229,255,0.15);
+    border-color: var(--accent-blue, #00e5ff);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0,229,255,0.3);
+    transform: scale(1.1);
+}
+
+/* ── Scroll / Progress bar ───────────────────────────────────── */
+.slide-progress {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--accent-blue, #00e5ff);
+    box-shadow: 0 0 8px var(--accent-blue, #00e5ff);
+    z-index: 20;
+    transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Scroll hint ──────────────────────────────────────────────── */
+.scroll-hint {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+.scroll-hint span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+}
+
+.scroll-hint-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(0,229,255,0.6), transparent);
+    animation: scrollLine 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+    0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+}
+
+/* ── Dept tag in portfolio ───────────────────────────────────── */
+.dept-tag {
+    display: inline-block;
+    width: fit-content;
+    white-space: nowrap;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em; /* Match refined style */
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    border: 1px solid currentColor;
+}
+.dept-arch  { color: #00e5ff; }
+.dept-civil { color: #ffaa00; }
+.dept-it    { color: #00ff88; }
+.dept-san   { color: #00d4aa; }
+
+/* ── Filter bar for portfolio ─────────────────────────────────── */
+.filter-bar {
+    position: fixed;
+    top: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1400px;
+    z-index: 20;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px 30px;
+    pointer-events: auto;
+}
+
+.filter-btn {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--accent-blue-light);
+    border-color: var(--accent-blue);
+    color: var(--text-primary);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide,
+    .slide-media,
+    .slide-bg,
+    .slide-video,
+    .slide-info,
+    .slide-info > *,
+    .slide::before,
+    .slideshow::after,
+    .slide-progress,
+    .dot,
+    .slide-arrow {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .slide-info {
+        width: 100%;
+        max-width: 100%;
+        padding: 18px 20px calc(12vh + 4px);
+    }
+    .slide-info::before {
+        left: -20px;
+        right: -20px;
+        top: -90px;
+    }
+    .slide-info h2 {
+        font-size: clamp(1.75rem, 8.8vw, 2.9rem);
+        margin-bottom: 10px;
+    }
+    .slide-info p {
+        font-size: 0.92rem;
+        max-width: 96%;
+        margin-bottom: 16px;
+    }
+    .slide-dots          { right: 12px; }
+    .slide-nav           { bottom: 18vh; right: 20px; }
+    .slide-nav           { gap: 6px; }
+    .slide-arrow         { width: 40px; height: 40px; font-size: 0.9rem; }
+}
+
+@media (max-width: 480px) {
+    .slide-nav { display: none; } /* Use swipe only on small phones */
+    .filter-bar { gap: 6px; top: 105px; }
+    .filter-btn { font-size: 0.65rem; padding: 5px 10px; }
+    .slide-info { padding: 16px 16px calc(14vh + 2px); }
+    .slide-counter { font-size: 0.6rem; letter-spacing: 0.22em; }
+}
+
+/* ── Deep Gallery Overlay (View Detail) ─────────────────────── */
+.deep-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(25px);
+}
+
+.deep-gallery.active {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.gallery-close {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    z-index: 2100;
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.gallery-close:hover {
+    background: var(--accent-blue, #00e5ff);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0,229,255,0.5);
+    transform: rotate(90deg);
+}
+
+.gallery-slides {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* Technical Specs Styling */
+.technical-specs {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent-blue, #00e5ff);
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    opacity: 0.8;
+}
+
+.spec-label { color: rgba(255,255,255,0.4); text-transform: uppercase; }
+.spec-val { color: #fff; letter-spacing: 0.05em; }
+
